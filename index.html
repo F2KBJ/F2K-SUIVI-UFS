@@ -18,7 +18,7 @@ table.t2{width:100%;border-collapse:collapse;font-size:12px}table.t2 td,table.t2
 <div id="vb" class="ov" style="background:#fff;z-index:30"><div style="width:100%;max-width:360px"><h2 style="margin:0 0 10px">Vérifier un badge ou un reçu</h2><input id="vbi" type="text" placeholder="Numéro de reçu, identifiant de badge ou lien" onkeydown="if(event.key=='Enter')verif()"><div style="height:10px"></div><button class="b" onclick="verif()">Vérifier</button><div id="vbr" style="margin-top:14px"></div><div style="height:10px"></div><button class="b s" onclick="$('vb').style.display='none'">Fermer</button></div></div>
 <div id="bl" class="ov" style="background:#fff;z-index:30"><div style="width:100%;max-width:360px"><h2 style="margin:0 0 8px">Bon de livraison</h2><p class="m">Le client signe ci-dessous avec le doigt.</p><canvas id="sg3" width="300" height="130" style="width:100%;border:1.5px dashed #c9d3c6;border-radius:9px;touch-action:none;background:#fff"></canvas><div class="sgb"><div class="r"><div><label>Signature sur le document</label><select class="sgr" onchange="setSg(this)"><option value="superviseur">Signature du superviseur général</option><option value="pdg">Signature du PDG</option></select></div></div><label style="display:flex;gap:10px;align-items:center;margin:0 0 10px;color:var(--t);font-size:15px"><input type="checkbox" class="sgk" onchange="setSg(this)" style="width:22px;height:22px"> Apposer le cachet (tampon)</label></div><div class="r" style="margin-top:10px"><button class="b" onclick="blOk('dl')">Télécharger</button><button class="b s" onclick="blOk('sh')">Partager</button></div><div class="r"><button class="b s" onclick="sgClear('sg3')">Effacer</button><button class="b s" onclick="$('bl').style.display='none'">Annuler</button></div></div></div>
 <div id="rv" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:8;align-items:center;justify-content:center;padding:12px"><img id="rvi" alt="Reçu" style="max-width:100%;max-height:100%"></div><div id="lk"><h1 style="font:700 20px Georgia,serif;margin:0">LA JUSTICE DE DIEU</h1><p>Entrez votre code</p><input id="pi" type="password" inputmode="numeric" style="max-width:220px;text-align:center" onkeydown="if(event.key=='Enter')unlock()"><button class="b" style="max-width:220px;background:var(--j);color:#1d2a1f" onclick="unlock()">Ouvrir</button><p id="pe"></p></div><header><h1>LA JUSTICE DE DIEU</h1><p>Suivi des œufs - fonctionne sans Internet</p><p id="fs" style="font-size:12px;margin-top:5px"></p></header>
-<nav><button id="n-home" class="on" onclick="tab('home')">Accueil</button><button id="n-saisie" onclick="tab('saisie')">Saisie</button><button id="n-stats" onclick="tab('stats')">Stats</button><button id="n-cred" onclick="tab('cred')">Crédits</button><button id="n-elev" onclick="tab('elev')">Élevage</button><button id="n-gest" onclick="tab('gest')">Gestion</button><button id="n-team" onclick="tab('team')">Équipe</button><button id="n-pdf" onclick="tab('pdf')">PDF</button><button id="n-data" onclick="tab('data')">Données</button></nav>
+<nav><button id="n-home" class="on" onclick="tab('home')">Accueil</button><button id="n-saisie" onclick="tab('saisie')">Saisie</button><button id="n-stats" onclick="tab('stats')">Stats</button><button id="n-cred" onclick="tab('cred')">Crédits</button><button id="n-elev" onclick="tab('elev')">Élevage</button><button id="n-gest" onclick="tab('gest')">Gestion</button><button id="n-team" onclick="tab('team')">Équipe</button><button id="n-pdf" onclick="tab('pdf')">PDF</button><button id="n-data" onclick="tab('data')">Données</button><button id="n-adv" onclick="advOpen()">Gestion avancée</button></nav>
 <main>
 <section id="s-home" class="on"><div id="hma"></div><div class="c"><h2>Vérifier un reçu ou un badge</h2><button class="b s" onclick="vbOpen()">Saisir un numéro ou coller un lien</button></div><div class="c" id="pgc" style="display:none"><h2>Dépenses à approuver (PDG)</h2><ul id="pgl"></ul></div><div class="c"><h2 id="hdt"></h2><div class="g" id="hm"></div></div><div class="c"><button class="b" onclick="tab('saisie')">Saisir les chiffres du jour</button><div style="height:10px"></div><div class="r"><button class="b s" onclick="wa()">Résumé du jour (WhatsApp)</button><button class="b s" onclick="waS()">Résumé de la semaine (WhatsApp)</button></div></div></section>
 <section id="s-saisie"><div id="cmb"></div><div class="c" id="atc"><h2>Saisies en attente de validation</h2><div id="atb"></div><ul id="atl"></ul></div>
@@ -74,6 +74,43 @@ table.t2{width:100%;border-collapse:collapse;font-size:12px}table.t2 td,table.t2
 <div class="r"><div><label for="from">Du</label><input type="date" id="from" onchange="kind='Période';pinfo()"></div><div><label for="to">Au</label><input type="date" id="to" onchange="kind='Période';pinfo()"></div></div>
 <p class="p" id="pf"></p>
 <button class="b" onclick="pdf()">Télécharger le PDF</button><div style="height:10px"></div><button class="b s" onclick="pdf(1)">Partager le PDF (WhatsApp...)</button></div></section>
+<section id="s-adv">
+<div class="c"><h2>Gestion avancée</h2><p class="m">Ces registres complètent les modules existants. Les enregistrements sont conservés dans les données de l'application et suivent la sauvegarde/synchronisation existante.</p><div id="adv-notice" class="m"></div></div>
+<div class="c"><h2>Départements et lots</h2>
+<div class="r"><div><label>Nom du département</label><input id="adv-dept-name" maxlength="80" placeholder="Ex. Département Bovin"></div></div>
+<button class="b" onclick="advAddDept()">Créer le département</button><ul id="adv-depts"></ul>
+<div class="r"><div><label>Département du lot</label><select id="adv-lot-dept"></select></div></div>
+<div class="r"><div><label>Nom libre du lot / bâtiment / bassin</label><input id="adv-lot-name" maxlength="80" placeholder="Ex. Bâtiment A"></div></div>
+<div class="r"><div><label>Responsable principal</label><input id="adv-lot-lead" maxlength="100" placeholder="Nom du responsable"></div></div>
+<div class="r"><div><label>Assistants / collaborateurs</label><input id="adv-lot-team" maxlength="250" placeholder="Noms séparés par des virgules"></div></div>
+<button class="b s" onclick="advAddLot()">Ajouter le lot</button><ul id="adv-lots"></ul></div>
+<div class="c"><h2>Trésorerie</h2>
+<div class="r"><div><label>Compte</label><select id="adv-account"><option>Caisse</option><option>Banque</option><option>Mobile Money</option><option>Compte du PDG</option><option>Autre</option></select></div><div><label>Opération</label><select id="adv-kind"><option value="in">Entrée</option><option value="out">Sortie</option></select></div></div>
+<div class="r"><div><label>Montant (FCFA)</label><input id="adv-amount" type="number" min="1" step="1" inputmode="numeric"></div><div><label>Date</label><input id="adv-date" type="date"></div></div>
+<div class="r"><div><label>Motif / référence</label><input id="adv-memo" maxlength="160" placeholder="Motif de l'opération"></div></div>
+<button class="b" onclick="advAddTx()">Enregistrer l'opération</button><div id="adv-balances"></div><ul id="adv-txs"></ul></div>
+<div class="c"><h2>Congés et permissions</h2>
+<div class="r"><div><label>Nom du personnel</label><input id="adv-leave-person" maxlength="100"></div></div>
+<div class="r"><div><label>Du</label><input id="adv-leave-from" type="date"></div><div><label>Au</label><input id="adv-leave-to" type="date"></div></div>
+<div class="r"><div><label>Motif</label><input id="adv-leave-reason" maxlength="160"></div></div>
+<button class="b" onclick="advAddLeave()">Soumettre la demande</button><ul id="adv-leaves"></ul></div>
+<div class="c"><h2>Fournisseurs et commandes</h2>
+<div class="r"><div><label>Fournisseur</label><input id="adv-supplier" maxlength="100"></div><div><label>Article / aliment</label><input id="adv-item" maxlength="100"></div></div>
+<div class="r"><div><label>Quantité</label><input id="adv-qty" type="number" min="0" step="0.01"></div><div><label>Coût total (FCFA)</label><input id="adv-cost" type="number" min="0" step="1"></div></div>
+<button class="b" onclick="advAddOrder()">Enregistrer la commande</button><ul id="adv-orders"></ul></div>
+<div class="c"><h2>Incidents et contrôles sanitaires</h2>
+<div class="r"><div><label>Type</label><select id="adv-incident-type"><option>Incident</option><option>Contrôle sanitaire</option><option>Biosécurité</option><option>Maintenance</option></select></div></div>
+<div class="r"><div><label>Département / lot concerné</label><input id="adv-incident-place" maxlength="100"></div></div>
+<div class="r"><div><label>Description et mesures prises</label><textarea id="adv-incident-desc" rows="3" maxlength="1000" style="width:100%;padding:11px;border:1.5px solid #c9d3c6;border-radius:9px"></textarea></div></div>
+<button class="b" onclick="advAddIncident()">Enregistrer le rapport</button><ul id="adv-incidents"></ul></div>
+<div class="c"><h2>Prévisions de production et alimentation</h2>
+<div class="r"><div><label>Département / lot</label><input id="adv-forecast-place" maxlength="100"></div></div>
+<div class="r"><div><label>Production prévue (unités)</label><input id="adv-forecast-value" type="number" min="0"></div><div><label>Aliment prévu (kg)</label><input id="adv-feed-value" type="number" min="0" step="0.1"></div></div>
+<div class="r"><div><label>Date prévue</label><input id="adv-forecast-date" type="date"></div></div>
+<button class="b" onclick="advAddForecast()">Enregistrer la prévision</button><ul id="adv-forecasts"></ul></div>
+<div class="c"><h2>Messages internes</h2><textarea id="adv-message" rows="3" maxlength="1000" placeholder="Message à l'équipe" style="width:100%;padding:11px;border:1.5px solid #c9d3c6;border-radius:9px"></textarea><button class="b" onclick="advAddMessage()">Publier le message</button><ul id="adv-messages"></ul></div>
+<div class="c"><h2>Journal des actions avancées</h2><ul id="adv-audit"></ul></div>
+</section>
 <section id="s-data"><div class="c"><h2>Sauvegarde</h2><p class="m" style="margin:0 0 10px">Les données restent dans cet appareil. Faites une sauvegarde de temps en temps : effacer les données du navigateur les supprime.</p>
 <button class="b" onclick="backup()">Sauvegarder les données</button><div style="height:10px"></div>
 <label for="rs">Restaurer une sauvegarde</label><input id="rs" type="file" accept=".json,application/json" onchange="restore(this.files[0])"></div><div class="c"><h2>Sauvegarde en ligne (Firebase)</h2><p class="m" style="margin:0 0 10px">Sans compte ni connexion : dès que l'Internet est allumé, l'application envoie les données et le code secret vers Firebase, et les restaure sur un nouveau navigateur.</p>
@@ -789,8 +826,8 @@ async function login(){const e=$('lem').value.trim().toLowerCase(),p=$('lpw').va
  try{const j=await post(IDT+'signInWithPassword?key='+K,{email:e,password:p,returnSecureToken:true});AU={email:e,uid:j.localId,rt:j.refreshToken,t:j.idToken,exp:Date.now()+(+j.expiresIn-60)*1000,p:null};aus();await loadMe();$('lpw').value='';$('lerr').textContent='';$('au').style.display='none';applyRole();profUI();if(AU.p.mc)$('fpw').style.display='flex';sync();loadStaff()}
  catch(x){AU=null;localStorage.removeItem('jdd_auth');$('lerr').textContent=x.m=='NO_STAFF'?"Ce compte n'est pas autorisé : demandez au gestionnaire de vous ajouter.":x.m=='DISABLED'?'Ce compte est désactivé.':(x.s==400?'E-mail ou mot de passe incorrect.':'Connexion impossible : vérifiez Internet.')}}
 function logout(){AU=null;localStorage.removeItem('jdd_auth');$('au').style.display='flex';$('fpw').style.display='none'}
-async function boot(){if(!AU){$('au').style.display='flex';if(!navigator.onLine)$('lerr').textContent="Pas d'Internet : la première connexion sur cet appareil demande une connexion.";return}$('au').style.display='none';applyRole();profUI();stUI();if(!navigator.onLine)return;
- try{await loadMe();applyRole();profUI();if(AU.p.mc)$('fpw').style.display='flex'}catch(x){if(x.m=='DISABLED'||x.m=='NO_STAFF'){logout();$('lerr').textContent=x.m=='DISABLED'?'Ce compte est désactivé.':"Ce compte n'est plus autorisé.";return}if(x.s==400||x.s==401)stat('Session à renouveler : reconnectez-vous avec Internet pour synchroniser','#FFE082')}
+async function boot(){if(!AU){$('au').style.display='flex';return}$('au').style.display='none';applyRole();profUI();stUI();if(!navigator.onLine)return;
+ try{await loadMe();applyRole();profUI();if(AU.p.mc)$('fpw').style.display='flex'}catch(x){if(x.m=='DISABLED'||x.m=='NO_STAFF'||x.s==400||x.s==401){logout();$('lerr').textContent=x.m=='DISABLED'?'Ce compte est désactivé.':'Session expirée : reconnectez-vous.';return}}
  loadStaff()}
 async function forgot(){const e=$('lem').value.trim()||prompt('Votre adresse e-mail :');if(!e)return;try{await post(IDT+'sendOobCode?key='+K,{requestType:'PASSWORD_RESET',email:e});alert('Un e-mail de réinitialisation a été envoyé à '+e+'.')}catch(x){alert("Impossible d'envoyer l'e-mail ("+(x.m||'erreur')+").")}}
 async function selfUp(o){await patchDoc('staff/'+AU.uid,Object.assign({maj:Date.now()},o),Object.keys(o).concat('maj'));Object.assign(AU.p,o);aus()}
@@ -1120,4 +1157,82 @@ async function pdf(share){const RT=$('rt').value;if(RT!='global')return rap(RT,s
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='sauvegarde-oeufs_'+iso(new Date())+'.json';a.click()}
 function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.ini||!j.days)throw 0;if(confirm("Remplacer toutes les données de l'application par cette sauvegarde ?")){D=j;fix();save();onDate()}}catch(e){alert("Ce fichier n'est pas une sauvegarde valide.")}};r.readAsText(f)}
 $('date').value=cur;onDate();preset('Mois');ep('Mois');lock();fbui();sync();try{sgInit()}catch(e){}try{sgInit('sg2')}catch(e){}try{sgInit('sg3')}catch(e){}boot();applyUI();sgUI();[].forEach.call(document.querySelectorAll('input,textarea'),i=>{if(!i.getAttribute('autocomplete'))i.setAttribute('autocomplete','off')});try{hv()}catch(e){}
-</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){if(r.active)r.active.postMessage('verify');window.addEventListener('online',function(){if(r.active)r.active.postMessage('verify')})}).catch(function(){})}</script></body></html>
+</script><script>
+/* État réseau visible et reprise automatique de la synchronisation. */
+(function(){
+  function networkState(){
+    var el=document.getElementById('fs'); if(!el)return;
+    if(!navigator.onLine){el.textContent='● HORS LIGNE — les opérations restent enregistrées sur cet appareil et seront synchronisées au retour d’Internet.';el.style.color='#FFE082';}
+    else {el.textContent='● EN LIGNE — connexion disponible'+(el.textContent.indexOf('Synchronisation')>=0?' · synchronisation en cours':'');el.style.color='#C8E6C9';}
+  }
+  window.addEventListener('offline',function(){networkState();if(typeof stat==='function')stat('Hors ligne — données conservées sur cet appareil','#FFE082');});
+  window.addEventListener('online',function(){networkState();if(typeof stat==='function')stat('Connexion rétablie — synchronisation…','#C8E6C9');if(typeof sync==='function')sync();});
+  document.addEventListener('DOMContentLoaded',networkState);
+  networkState();
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(reg){
+      if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+    }).catch(function(err){console.warn('Service Worker non installé :',err);});
+  }
+})();
+</script><script>
+
+(function(){
+'use strict';
+var today=new Date().toISOString().slice(0,10);
+function el(id){return document.getElementById(id)}
+function val(id){return el(id)?String(el(id).value||'').trim():''}
+function numv(id){var n=Number(val(id));return Number.isFinite(n)&&n>0?n:0}
+function list(k){if(!Array.isArray(D[k]))D[k]=[];return D[k]}
+function ident(){return 'adv_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
+function stamp(){return new Date().toISOString()}
+function actor(){try{return AU&&(AU.p&&(AU.p.prenom||AU.p.nom))?String((AU.p.prenom||'')+' '+(AU.p.nom||'')).trim():(AU&&AU.email)||'Utilisateur local'}catch(e){return 'Utilisateur local'}}
+function audit(action){list('advAudit').unshift({id:ident(),at:stamp(),by:actor(),action:action});D.advAudit=D.advAudit.slice(0,300)}
+function persist(action){audit(action);save();advRender()}
+function escAdv(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return Number(n||0).toLocaleString('fr-FR')+' FCFA'}
+function advOpen(){
+ if(typeof AU!=='undefined'&&!AU){alert('Connectez-vous pour accéder à cette rubrique.');return}
+ document.querySelectorAll('main>section').forEach(function(x){x.classList.remove('on')});
+ document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
+ if(el('s-adv'))el('s-adv').classList.add('on');
+ if(el('n-adv'))el('n-adv').classList.add('on');
+ advRender();
+}
+function advRender(){
+ if(!el('adv-depts'))return;
+ var deps=list('advDepartments'),lots=list('advLots'),tx=list('advTreasury'),leaves=list('advLeaves'),orders=list('advOrders'),inc=list('advIncidents'),fc=list('advForecasts'),msgs=list('advMessages'),logs=list('advAudit');
+ el('adv-depts').innerHTML=deps.map(function(d){return '<li><span>'+escAdv(d.name)+'<br><small>'+lots.filter(function(l){return l.deptId===d.id&&!l.archived}).length+' lot(s)</small></span><button class="pay" onclick="advArchiveDept(\''+d.id+'\')">Archiver</button></li>'}).join('')||'<li>Aucun département créé.</li>';
+ el('adv-lot-dept').innerHTML='<option value="">Choisir un département</option>'+deps.filter(function(d){return !d.archived}).map(function(d){return '<option value="'+escAdv(d.id)+'">'+escAdv(d.name)+'</option>'}).join('');
+ el('adv-lots').innerHTML=lots.filter(function(l){return !l.archived}).map(function(l){var d=deps.find(function(x){return x.id===l.deptId});return '<li><span><b>'+escAdv(l.name)+'</b><br><small>'+escAdv(d?d.name:'Département archivé')+' · Responsable : '+escAdv(l.lead||'Non défini')+' · Équipe : '+escAdv((l.team||[]).join(', ')||'—')+'</small></span><button class="pay" onclick="advArchiveLot(\''+l.id+'\')">Archiver</button></li>'}).join('')||'<li>Aucun lot enregistré.</li>';
+ var accounts=['Caisse','Banque','Mobile Money','Compte du PDG','Autre'],balances={};accounts.forEach(function(a){balances[a]=0});
+ tx.forEach(function(t){balances[t.account]=(balances[t.account]||0)+(t.kind==='in'?1:-1)*Number(t.amount||0)});
+ el('adv-balances').innerHTML='<div class="g">'+accounts.map(function(a){return '<div class="t"><span>'+a+'</span><b>'+money(balances[a]||0)+'</b></div>'}).join('')+'</div>';
+ el('adv-txs').innerHTML=tx.slice().reverse().slice(0,30).map(function(t){return '<li><span>'+escAdv(t.date)+' · '+escAdv(t.account)+'<br><small>'+escAdv(t.memo||'')+' · '+escAdv(t.by)+'</small></span><b>'+(t.kind==='in'?'+':'−')+money(t.amount)+'</b></li>'}).join('')||'<li>Aucune opération.</li>';
+ el('adv-leaves').innerHTML=leaves.slice().reverse().map(function(x){return '<li><span>'+escAdv(x.person)+' · '+escAdv(x.from)+' au '+escAdv(x.to)+'<br><small>'+escAdv(x.reason)+' · Statut : '+escAdv(x.status)+'</small></span>'+(x.status==='En attente'?'<button class="pay" onclick="advLeaveStatus(\''+x.id+'\',\'Approuvée\')">Approuver</button>':'')+'</li>'}).join('')||'<li>Aucune demande.</li>';
+ el('adv-orders').innerHTML=orders.slice().reverse().map(function(x){return '<li><span>'+escAdv(x.item)+' · '+escAdv(x.supplier)+'<br><small>Qté : '+escAdv(x.qty)+' · '+money(x.cost)+' · '+escAdv(x.date)+'</small></span></li>'}).join('')||'<li>Aucune commande.</li>';
+ el('adv-incidents').innerHTML=inc.slice().reverse().map(function(x){return '<li><span><b>'+escAdv(x.type)+'</b> · '+escAdv(x.place)+'<br><small>'+escAdv(x.desc)+' · '+escAdv(x.date)+' · '+escAdv(x.by)+'</small></span></li>'}).join('')||'<li>Aucun rapport.</li>';
+ el('adv-forecasts').innerHTML=fc.slice().reverse().map(function(x){return '<li><span>'+escAdv(x.place)+' · '+escAdv(x.date)+'<br><small>Production : '+escAdv(x.output)+' unités · Aliment : '+escAdv(x.feed)+' kg</small></span></li>'}).join('')||'<li>Aucune prévision.</li>';
+ el('adv-messages').innerHTML=msgs.slice().reverse().map(function(x){return '<li><span>'+escAdv(x.message)+'<br><small>'+escAdv(x.at)+' · '+escAdv(x.by)+'</small></span></li>'}).join('')||'<li>Aucun message.</li>';
+ el('adv-audit').innerHTML=logs.slice(0,50).map(function(x){return '<li><span>'+escAdv(x.action)+'<br><small>'+escAdv(x.at)+' · '+escAdv(x.by)+'</small></span></li>'}).join('')||'<li>Aucune action enregistrée.</li>';
+}
+function advAddDept(){var name=val('adv-dept-name');if(!name){alert('Indiquez le nom du département.');return}var a=list('advDepartments');if(a.some(function(x){return !x.archived&&x.name.toLowerCase()===name.toLowerCase()})){alert('Ce département existe déjà.');return}a.push({id:ident(),name:name,createdAt:stamp(),archived:false});el('adv-dept-name').value='';persist('Création du département '+name)}
+function advArchiveDept(id){var d=list('advDepartments').find(function(x){return x.id===id});if(!d)return;if(!confirm('Archiver ce département ? Les lots et historiques seront conservés.'))return;d.archived=true;d.archivedAt=stamp();persist('Archivage du département '+d.name)}
+function advAddLot(){var dept=val('adv-lot-dept'),name=val('adv-lot-name'),d=list('advDepartments').find(function(x){return x.id===dept&&!x.archived});if(!d||!name){alert('Choisissez un département et indiquez le nom du lot.');return}var a=list('advLots');if(a.some(function(x){return x.deptId===dept&&!x.archived&&x.name.toLowerCase()===name.toLowerCase()})){alert('Ce nom de lot existe déjà dans ce département.');return}a.push({id:ident(),deptId:dept,name:name,lead:val('adv-lot-lead'),team:val('adv-lot-team').split(',').map(function(x){return x.trim()}).filter(Boolean),createdAt:stamp(),archived:false});['adv-lot-name','adv-lot-lead','adv-lot-team'].forEach(function(id){el(id).value=''});persist('Création du lot '+name+' dans '+d.name)}
+function advArchiveLot(id){var l=list('advLots').find(function(x){return x.id===id});if(!l)return;if(!confirm('Archiver ce lot ? Son historique sera conservé.'))return;l.archived=true;l.archivedAt=stamp();persist('Archivage du lot '+l.name)}
+function advAddTx(){var amount=numv('adv-amount'),date=val('adv-date')||today;if(!amount){alert('Indiquez un montant valide.');return}var t={id:ident(),account:val('adv-account'),kind:val('adv-kind'),amount:amount,date:date,memo:val('adv-memo'),by:actor(),at:stamp()};list('advTreasury').push(t);['adv-amount','adv-memo'].forEach(function(id){el(id).value=''});persist('Trésorerie : '+t.kind+' '+money(amount)+' — '+t.account)}
+function advAddLeave(){var p=val('adv-leave-person'),f=val('adv-leave-from'),t=val('adv-leave-to');if(!p||!f||!t||t<f){alert('Vérifiez le nom et les dates de la demande.');return}list('advLeaves').push({id:ident(),person:p,from:f,to:t,reason:val('adv-leave-reason'),status:'En attente',by:actor(),at:stamp()});['adv-leave-person','adv-leave-from','adv-leave-to','adv-leave-reason'].forEach(function(id){el(id).value=''});persist('Demande de congé/permission pour '+p)}
+function advLeaveStatus(id,status){var x=list('advLeaves').find(function(z){return z.id===id});if(!x)return;x.status=status;x.reviewedBy=actor();x.reviewedAt=stamp();persist('Demande de '+x.person+' : '+status)}
+function advAddOrder(){var supplier=val('adv-supplier'),item=val('adv-item'),qty=numv('adv-qty'),cost=numv('adv-cost');if(!supplier||!item||!qty){alert('Renseignez le fournisseur, l’article et la quantité.');return}list('advOrders').push({id:ident(),supplier:supplier,item:item,qty:qty,cost:cost,date:today,by:actor(),at:stamp()});['adv-supplier','adv-item','adv-qty','adv-cost'].forEach(function(id){el(id).value=''});persist('Commande enregistrée : '+item+' auprès de '+supplier)}
+function advAddIncident(){var desc=val('adv-incident-desc');if(!desc){alert('Décrivez l’incident ou le contrôle.');return}list('advIncidents').push({id:ident(),type:val('adv-incident-type'),place:val('adv-incident-place'),desc:desc,date:today,by:actor(),at:stamp()});['adv-incident-place','adv-incident-desc'].forEach(function(id){el(id).value=''});persist('Rapport enregistré : '+val('adv-incident-type'))}
+function advAddForecast(){var place=val('adv-forecast-place'),date=val('adv-forecast-date')||today,output=numv('adv-forecast-value'),feed=numv('adv-feed-value');if(!place||(!output&&!feed)){alert('Indiquez le département/lot et une production ou quantité d’aliment prévue.');return}list('advForecasts').push({id:ident(),place:place,date:date,output:output,feed:feed,by:actor(),at:stamp()});['adv-forecast-place','adv-forecast-value','adv-feed-value'].forEach(function(id){el(id).value=''});persist('Prévision enregistrée pour '+place)}
+function advAddMessage(){var message=val('adv-message');if(!message){alert('Écrivez un message.');return}list('advMessages').push({id:ident(),message:message,by:actor(),at:stamp()});el('adv-message').value='';persist('Publication d’un message interne')}
+window.advOpen=advOpen;window.advRender=advRender;window.advAddDept=advAddDept;window.advArchiveDept=advArchiveDept;window.advAddLot=advAddLot;window.advArchiveLot=advArchiveLot;window.advAddTx=advAddTx;window.advAddLeave=advAddLeave;window.advLeaveStatus=advLeaveStatus;window.advAddOrder=advAddOrder;window.advAddIncident=advAddIncident;window.advAddForecast=advAddForecast;window.advAddMessage=advAddMessage;
+if(el('adv-date'))el('adv-date').value=today;
+if(el('adv-forecast-date'))el('adv-forecast-date').value=today;
+if(el('adv-leave-from'))el('adv-leave-from').value=today;
+if(el('adv-leave-to'))el('adv-leave-to').value=today;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',advRender);else advRender();
+})();
+
+</script></body></html>
